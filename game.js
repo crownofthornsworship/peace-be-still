@@ -29,7 +29,7 @@ function briefing(){let v=VOYAGES[level];modal(`<div class="eyebrow">VOYAGE ${le
 function start(n){level=clamp(n,0,9);persist();briefing()}function make(type,x,y,label=""){return{type,x,y,label,r:type==="reef"?50:36,active:true,phase:rng(x+y)*TAU}}
 function build(){objects=[];done=0;damage=0;stormPhase=0;player={x:360,y:1600,a:-.45,speed:0,health:3,inv:0,wake:[]};let v=VOYAGES[level],pts=[[750,1380],[1280,1050],[1900,800],[2580,520]];
  if(v.kind==="gates")pts.slice(0,v.need).forEach((p,i)=>objects.push(make("gate",...p,"Marker "+(i+1))));
- if(["collect","discover","beacons"].includes(v.kind)){let type=v.kind==="collect"?"cargo":v.kind==="discover"?"discovery":"beacon";pts.slice(0,v.need).forEach((p,i)=>objects.push(make(type,p[0]+(i%2)*180,p[1]+(i%3)*170,["Fishing net","Waterfall","Ancient boat","Galilee turtle"][i]||"Beacon")))}
+ if(["collect","discover","beacons"].includes(v.kind)){let type=v.kind==="collect"?"cargo":v.kind==="discover"?"discovery":"beacon";pts.slice(0,v.need).forEach((p,i)=>objects.push(make(type,p[0]+(i%2)*180,p[1]+(i%3)*170,(v.kind==="discover"?["Galilee turtle","Waterfall","Ancient boat"][i]:v.kind==="beacons"?`Beacon ${i+1}`:level===8?["Spare rope","Sailcloth","Bailing bucket"][i]:`Fishing net ${i+1}`))))}
  if(v.kind==="deliver")objects.push(make("cargo",760,1450,"Supply basket"),make("dock",1650,730,"North family"),make("cargo",1950,1180,"Food basket"),make("dock",2780,440,"Eastern family"));
  if(v.kind==="harbor")objects.push(make("wind",900,1420,"Wind lane 1"),make("wind",1500,1040,"Wind lane 2"),make("wind",2100,720,"Wind lane 3"),make("dock",2800,420,"Eastern Harbor"));
  if(v.kind==="rescue")objects.push(make("person",1880,620,"Stranded fisherman"),make("dock",520,370,"Home Harbor"));
